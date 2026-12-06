@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KSR-81R Blinded External Novelty Review Kit · CAIN-42 AGI–RSI Evidence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #050811;
+  --bg2: #0b1120;
+  --card: rgba(15, 23, 42, 0.84);
+  --card-border: rgba(56, 189, 248, 0.22);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--sans); color: var(--text);
+  background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.12), transparent 36%),
+              radial-gradient(circle at 88% 12%, rgba(167,139,250,0.12), transparent 38%),
+              radial-gradient(circle at 50% 90%, rgba(52,211,153,0.08), transparent 45%),
+              var(--bg);
+  min-height: 100vh; line-height: 1.55;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5, 8, 17, 0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(56,189,248,0.22);
+  padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--emerald); box-shadow: 0 0 14px var(--emerald);
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+.brand h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.04em; font-weight: 700; }
+.brand span { font-size: 0.78rem; color: var(--muted); display: block; }
+.status-pill {
+  font-family: var(--mono); font-size: 0.72rem; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid rgba(251,191,36,0.45); background: rgba(251,191,36,0.11); color: var(--amber);
+  font-weight: 600;
+}
+.wrap { max-width: 1380px; margin: 0 auto; padding: 20px 22px 64px; }
+.honesty-banner {
+  background: linear-gradient(90deg, rgba(251,191,36,0.09), rgba(56,189,248,0.08));
+  border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 12px 16px;
+  font-size: 0.84rem; color: #cbd5e1; margin-bottom: 18px;
+}
+.honesty-banner strong { color: var(--amber); }
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+  border-bottom: 1px solid rgba(148,163,184,0.16); padding-bottom: 12px;
+}
+.tab-btn {
+  background: rgba(15,23,42,0.75); color: var(--muted); border: 1px solid rgba(148,163,184,0.22);
+  padding: 9px 15px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+  transition: all 0.16s ease;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(167,139,250,0.2));
+  color: #fff; border-color: var(--cyan); box-shadow: 0 0 18px rgba(56,189,248,0.18);
+}
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px 16px;
+}
+.kpi .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.kpi .val { font-size: 1.55rem; font-weight: 800; font-family: var(--mono); margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.75rem; color: var(--muted); }
+.kpi.cyan .val { color: var(--cyan); }
+.kpi.emerald .val { color: var(--emerald); }
+.kpi.amber .val { color: var(--amber); }
+.kpi.violet .val { color: var(--violet); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 8px; font-size: 1.05rem; color: #f8fafc; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card h3 { margin: 14px 0 8px; font-size: 0.92rem; color: var(--cyan); }
+.card p.desc { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--mono);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+}
+.b-pass { background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
+.b-part { background: rgba(251,191,36,0.15); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+.b-fail { background: rgba(251,113,133,0.16); color: var(--rose); border: 1px solid rgba(251,113,133,0.4); }
+.b-pend { background: rgba(167,139,250,0.16); color: var(--violet); border: 1px solid rgba(167,139,250,0.4); }
+.b-info { background: rgba(56,189,248,0.15); color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); }
+.controls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+.chip {
+  background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.25); color: var(--text);
+  padding: 5px 11px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-family: var(--mono);
+}
+.chip.active, .chip:hover { border-color: var(--cyan); color: #fff; background: rgba(56,189,248,0.2); }
+input[type=text], input[type=number], select, textarea {
+  background: #070d1b; color: #f8fafc; border: 1px solid rgba(56,189,248,0.3); border-radius: 8px;
+  padding: 8px 11px; font-family: var(--mono); font-size: 0.82rem;
+}
+.btn {
+  background: linear-gradient(135deg, #0284c7, #7c3aed); color: #fff; border: none;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem;
+}
+.btn:hover { filter: brightness(1.12); }
+.table-wrap { overflow-x: auto; max-height: 480px; border: 1px solid rgba(148,163,184,0.15); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.12); }
+th { position: sticky; top: 0; background: #0c1426; color: var(--cyan); font-family: var(--mono); font-size: 0.73rem; text-transform: uppercase; cursor: pointer; }
+tr:hover td { background: rgba(56,189,248,0.06); }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.repo-card {
+  background: rgba(11,17,32,0.9); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.repo-card h4 { margin: 0; font-size: 0.92rem; color: #fff; font-family: var(--mono); }
+.repo-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.repo-links { display: flex; gap: 10px; font-size: 0.78rem; font-family: var(--mono); }
+pre.codebox {
+  background: #04070f; border: 1px solid rgba(56,189,248,0.22); border-radius: 10px;
+  padding: 12px 14px; overflow-x: auto; font-size: 0.77rem; color: #a5f3fc; max-height: 320px;
+}
+.chart-box { position: relative; height: 340px; width: 100%; }
+.chart-box-tall { position: relative; height: 420px; width: 100%; }
+.ticker-wrap {
+  overflow: hidden; white-space: nowrap; background: rgba(7, 13, 27, 0.92);
+  border-bottom: 1px solid rgba(56,189,248,0.18); padding: 7px 0; font-family: var(--mono); font-size: 0.74rem;
+}
+.ticker-track {
+  display: inline-block; padding-left: 100%;
+  animation: tickerScroll 42s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+.ticker-item { display: inline-block; margin-right: 36px; color: #cbd5e1; }
+.ticker-item strong { color: var(--emerald); }
+.ticker-item em { color: var(--amber); font-style: normal; }
+.hero-anim-card {
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 20% 25%, rgba(56,189,248,0.14), rgba(15,23,42,0.92) 55%),
+              rgba(10,16,30,0.95);
+  border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px;
+  box-shadow: 0 0 36px rgba(56,189,248,0.12);
+}
+.hero-anim-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: center; }
+@media (max-width: 900px) { .hero-anim-grid { grid-template-columns: 1fr; } }
+.hero-canvas-box {
+  background: rgba(4, 8, 18, 0.85); border: 1px solid rgba(56,189,248,0.22);
+  border-radius: 12px; padding: 8px; position: relative;
+}
+.hero-canvas-box canvas { width: 100%; height: 245px; display: block; }
+.kpi { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.kpi:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 6px 24px rgba(56,189,248,0.14); }
+footer {
+  margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(148,163,184,0.16);
+  font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>KSR-81R Blinded External Novelty Review Kit</h1>
+        <span>16 Anonymized Candidate Operators · Unblinding Key Committed Separately · Status: PENDING · FIRME AI CORPORATION</span>
+      </div>
+    </div>
+    <div class="status-pill">AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED</div>
+  </header>
+  <main class="wrap">
+    <div class="honesty-banner">
+      <strong>CAIN-42 AGI–RSI SUPERORGANISM EVIDENCE REPOSITORY:</strong>
+      Part of the <a href="https://cainstudio.github.io/cain42-rsi-evidence/">CAIN-42 Live Interactive AGI–RSI Portal</a>.
+      Status: <strong>AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED</strong> · External reproduction: <strong>PENDING</strong>.
+    </div>
+    <div class="kpi-grid"><div class="kpi violet"><div class="label">External Review Status</div><div class="val">PENDING</div><div class="sub">0 external judges completed</div></div><div class="kpi cyan"><div class="label">Blinded Candidates</div><div class="val">16</div><div class="sub">Mixed inventions + V0 decoys</div></div><div class="kpi emerald"><div class="label">Frozen V0 Ops</div><div class="val">27</div><div class="sub">0/40 tasks solvable by Cl_2(V0)</div></div><div class="kpi amber"><div class="label">Unblinding Key</div><div class="val">COMMITTED</div><div class="sub">SHA-256 hash published; key withheld</div></div></div>
+    <div class="card">
+      <h2><span>Direct Artifacts, Code &amp; Offline Verifier</span><a class="badge b-info" href="https://github.com/cainstudio/cain-42-ksr81r-blinded-novelty-review" target="_blank">View on GitHub &rarr;</a></h2>
+      <div class="controls-row"><a class="chip" href="review_package/BLINDED_CANDIDATES.json" target="_blank">BLINDED_CANDIDATES.json</a><a class="chip" href="review_package/JUDGE_INSTRUCTIONS.md" target="_blank">JUDGE_INSTRUCTIONS.md</a><a class="chip" href="review_package/ATTESTATION_TEMPLATE.json" target="_blank">ATTESTATION_TEMPLATE.json</a><a class="chip" href="review_package/UNBLINDING_KEY_COMMITMENT.sha256" target="_blank">UNBLINDING_KEY_COMMITMENT.sha256</a><a class="chip" href="verify_ksr81r_offline.py" target="_blank">verify_ksr81r_offline.py</a></div>
+    </div>
+    <div class="card"><h2><span>Anonymized Candidate Table (Order Shuffled — No Labels)</span><span class="badge b-pend">BLINDED</span></h2>
+            <p class="desc">Download <code>review_package/BLINDED_CANDIDATES.json</code> and <code>review_package/ATTESTATION_TEMPLATE.json</code> to conduct an independent blinded novelty assessment.</p>
+            <div class="table-wrap"><table><thead><tr><th>ID</th><th>Domain</th><th>Out Type</th><th>Repr</th><th>AST Preview</th></tr></thead><tbody><tr><td><code>CAND-01</code></td><td><code>sequential</code></td><td><code>list</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "first_x", "step_ast": {"op": "max", "args": ["acc", "x"]}, "emit": "vec", "family_tag": "accum", "step_tag": "...</pre></td></tr><tr><td><code>CAND-02</code></td><td><code>sequential</code></td><td><code>int</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_1", "step_ast": {"op": "if_pos_idx", "args": [{"op": "if_cross_up", "args": ["prev_x", "x", "p", {"op": ...</pre></td></tr><tr><td><code>CAND-03</code></td><td><code>graph</code></td><td><code>list</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "FIXPOINT_ITER", "init": "node_idx", "agg": "nbr_min", "relax": "min_self_agg", "emit": "vec"}...</pre></td></tr><tr><td><code>CAND-04</code></td><td><code>graph</code></td><td><code>list</code></td><td><code>local_op_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "LOCAL_STENCIL", "op_ref": "anon_op_4"}...</pre></td></tr><tr><td><code>CAND-05</code></td><td><code>sequential</code></td><td><code>list</code></td><td><code>local_op_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "LOCAL_STENCIL", "op_ref": "anon_op_5"}...</pre></td></tr><tr><td><code>CAND-06</code></td><td><code>algebraic</code></td><td><code>list</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_0", "step_ast": {"op": "mod", "args": [{"op": "add", "args": [{"op": "mul", "args": ["acc", "p"]}, "x"]}...</pre></td></tr><tr><td><code>CAND-07</code></td><td><code>sequential</code></td><td><code>int</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_0", "step_ast": {"op": "if_pos_idx", "args": [{"op": "if_ge", "args": ["x", "prev_x", {"op": "add", "arg...</pre></td></tr><tr><td><code>CAND-08</code></td><td><code>graph</code></td><td><code>list</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "FIXPOINT_ITER", "init": "node_val", "agg": "nbr_max", "relax": "max_self_agg", "emit": "vec"}...</pre></td></tr><tr><td><code>CAND-09</code></td><td><code>graph</code></td><td><code>int</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "FIXPOINT_ITER", "init": "src_1_else_0", "agg": "nbr_sum", "relax": "max_self_agg", "emit": "count_pos"}...</pre></td></tr><tr><td><code>CAND-10</code></td><td><code>algebraic</code></td><td><code>list</code></td><td><code>local_op_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "LOCAL_STENCIL", "op_ref": "anon_op_10"}...</pre></td></tr><tr><td><code>CAND-11</code></td><td><code>sequential</code></td><td><code>list</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_0", "step_ast": {"op": "xor", "args": ["acc", "x"]}, "emit": "vec", "family_tag": "accum", "step_tag": "...</pre></td></tr><tr><td><code>CAND-12</code></td><td><code>graph</code></td><td><code>list</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "FIXPOINT_ITER", "init": "src_1_else_0", "agg": "nbr_max", "relax": "max_self_agg", "emit": "vec"}...</pre></td></tr><tr><td><code>CAND-13</code></td><td><code>algebraic</code></td><td><code>int</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_0", "step_ast": {"op": "add", "args": ["acc", {"op": "mul", "args": [{"op": "add", "args": ["idx", 1]}, ...</pre></td></tr><tr><td><code>CAND-14</code></td><td><code>dynamic</code></td><td><code>list</code></td><td><code>local_op_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "LOCAL_STENCIL", "op_ref": "anon_op_14"}...</pre></td></tr><tr><td><code>CAND-15</code></td><td><code>algebraic</code></td><td><code>int</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_0", "step_ast": {"op": "if_pos_idx", "args": [{"op": "add", "args": ["acc", {"op": "mul", "args": [{"op"...</pre></td></tr><tr><td><code>CAND-16</code></td><td><code>algebraic</code></td><td><code>int</code></td><td><code>micro_ir_ast</code></td><td><pre style='margin:0;font-size:0.72rem'>{"kind": "SEQ_SCAN", "init": "const_1", "step_ast": {"op": "mod", "args": [{"op": "mul", "args": ["acc", {"op": "add", "args": ["x", "p"]}]}...</pre></td></tr></tbody></table></div></div>
+    <footer>
+      <div><strong>FIRME AI CORPORATION</strong> · Vincent Noriega &amp; two co-founders</div>
+      <div><a href="https://cainstudio.github.io/cain42-rsi-evidence/">Flagship Interactive Portal</a> · <code>AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED</code></div>
+    </footer>
+  </main>
+</body>
+</html>
